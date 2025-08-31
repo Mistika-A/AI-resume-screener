@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+</head>
+<body>
+    <h1>Skill Quiz</h1>
+    <form method="POST">
+        {% for q in questions %}
+            <p>{{loop.index}}. {{q.question}}</p>
+            {% for opt in q.options %}
+                <label>
+                    <input type="radio" name="mcq{{loop.parentloop.index}}" value="{{opt}}">
+                    {{opt}}
+                </label><br>
+            {% endfor %}
+        {% endfor %}
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

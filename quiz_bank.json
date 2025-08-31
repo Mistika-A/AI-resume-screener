@@ -1,0 +1,36 @@
+{
+  "Python": {
+    "mcq": [
+      { "q": "Which of these is immutable?", "options": ["List", "Tuple", "Dictionary", "Set"], "answer": "Tuple" },
+      { "q": "What is the output of 2**3 in Python?", "options": ["6", "8", "9", "Error"], "answer": "8" }
+    ],
+    "short": [
+      { "q": "Explain the difference between list and tuple.", "keywords": ["immutable","mutable","tuple","list"] },
+      { "q": "What is the GIL in Python?", "keywords": ["gil","global interpreter lock","threads"] }
+    ]
+  },
+  "Flask": {
+    "mcq": [
+      { "q": "Which decorator registers route handlers in Flask?", "options": ["@app.route", "@route", "@flask.route", "app.register"], "answer": "@app.route" }
+    ],
+    "short": [
+      { "q": "Describe how routing works in Flask.", "keywords": ["route","endpoint","decorator","url"] }
+    ]
+  },
+  "SQL": {
+    "mcq": [
+      { "q": "Which SQL command removes a table?", "options": ["DELETE", "DROP", "TRUNCATE", "REMOVE"], "answer": "DROP" }
+    ],
+    "short": [
+      { "q": "Explain the difference between INNER JOIN and LEFT JOIN.", "keywords": ["inner join", "left join", "null", "rows"] }
+    ]
+  },
+  "Data Structures": {
+    "mcq": [
+      { "q": "Which data structure uses LIFO?", "options": ["Queue", "Stack", "Heap", "Graph"], "answer": "Stack" }
+    ],
+    "short": [
+      { "q": "When would you use a hash map vs a list?", "keywords": ["lookup","time complexity","key","index"] }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>{{ round_title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>{{ round_title }}</h1>
+
+  <form method="POST">
+    {% if mcqs %}
+      <h2>MCQ Questions</h2>
+      {% for q in mcqs %}
+        {% set q_index = loop.index0 %}
+        <div style="margin-bottom: 16px;">
+          <p><b>Q{{ loop.index }}:</b> {{ q.q }}</p>
+          {% for opt in q.options %}
+            <input type="radio" 
+                   id="q{{ q_index }}opt{{ loop.index0 }}" 
+                   name="mcq{{ q_index }}" 
+                   value="{{ opt }}">
+            <label for="q{{ q_index }}opt{{ loop.index0 }}">{{ opt }}</label><br>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p><i>No MCQ questions for this round.</i></p>
+    {% endif %}
+
+    {% if shorts %}
+      <h2>Short Answer Questions</h2>
+      {% for q in shorts %}
+        <div style="margin-bottom: 16px;">
+          <p><b>Q{{ loop.index }}:</b> {{ q.q }}</p>
+          <textarea name="short{{ loop.index0 }}" rows="4" cols="80" placeholder="Write your answer here..."></textarea>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p><i>No short-answer questions for this round.</i></p>
+    {% endif %}
+
+    <button type="submit">Submit Answers</button>
+  </form>
+</body>
+</html>

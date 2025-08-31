@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Interview Results</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Interview Results</h1>
+
+  <h3>Role: {{ resume_eval.role }}</h3>
+  <p><b>Resume Score:</b> {{ resume_score }}%</p>
+
+  <h3>Round 1 (Resume Verification)</h3>
+  <p>MCQ Score: {{ round1.mcq.percentage }}%</p>
+  <p>Short Answer Score: {{ round1.short.percentage }}%</p>
+  <p><b>Round 1 Combined:</b> {{ round1.combined }}%</p>
+
+  <h3>Round 2 (Technical Role Fit)</h3>
+  <p>MCQ Score: {{ round2.mcq.percentage }}%</p>
+  <p>Short Answer Score: {{ round2.short.percentage }}%</p>
+  <p><b>Round 2 Combined:</b> {{ round2.combined }}%</p>
+
+  <h2>Final Score: {{ final_score }}%</h2>
+
+  <h2>Decision: {{ decision.status }}</h2>
+  <p>{{ decision.reason }}</p>
+
+  <h3>Feedback</h3>
+  <p><b>Skills found in resume:</b> {{ resume_eval.skills_found }}</p>
+  <p><b>Missing required skills:</b> {{ resume_eval.missing_skills }}</p>
+
+  <hr>
+  <h3>Round1 MCQ Details</h3>
+  <ul>
+    {% for d in round1.mcq.details %}
+      <li><b>Q:</b> {{ d.q }}<br>
+          <b>Given:</b> {{ d.given }} | <b>Expected:</b> {{ d.expected }} | <b>Correct:</b> {{ d.correct }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Round1 Short Details</h3>
+  <ul>
+    {% for d in round1.short.details %}
+      <li><b>Q:</b> {{ d.q }}<br>
+         <b>Answer:</b> {{ d.given }} | <b>Passed:</b> {{ d.passed }} | <b>Keywords found:</b> {{ d.keywords_found }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Round2 MCQ Details</h3>
+  <ul>
+    {% for d in round2.mcq.details %}
+      <li><b>Q:</b> {{ d.q }}<br>
+          <b>Given:</b> {{ d.given }} | <b>Expected:</b> {{ d.expected }} | <b>Correct:</b> {{ d.correct }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Round2 Short Details</h3>
+  <ul>
+    {% for d in round2.short.details %}
+      <li><b>Q:</b> {{ d.q }}<br>
+         <b>Answer:</b> {{ d.given }} | <b>Passed:</b> {{ d.passed }} | <b>Keywords found:</b> {{ d.keywords_found }}</li>
+    {% endfor %}
+  </ul>
+
+</body>
+</html>
